@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B12">
+<meta name="robots" content="noindex, nofollow">
+<title>Паша + Алина · Wrapped 2026</title>
+<meta name="claude:search" content="A vertical, swipe-through year-in-review of a chat between two people, styled like a music-streaming year recap. Full-screen colourful slides with animated gradients, counting numbers, bar charts and chat-bubble dialogues. The viewer swipes up from slide to slide, like short vertical videos.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --u:min(1vw,4.6px,.52svh);
+  --ease:cubic-bezier(.2,.85,.25,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#050507;color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--body)}
+#feed{height:100svh;max-width:460px;margin:0 auto;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;position:relative}
+#feed::-webkit-scrollbar{display:none}
+.s{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + var(--u)*16) calc(var(--u)*7) calc(env(safe-area-inset-bottom) + var(--u)*12);
+  background:var(--bg);color:var(--fg);contain:layout paint}
+.bg{position:absolute;inset:0;pointer-events:none;z-index:0}
+.c{position:relative;z-index:2}
+.s:not(.on) .bg *,.s:not(.on) .loop{animation-play-state:paused!important}
+
+/* progress */
+#prog{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,460px);z-index:20;display:flex;gap:3px;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
+#prog i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden;position:relative}
+#prog i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+#prog i.done::after{transform:scaleX(1)}
+#prog.dark i{background:rgba(0,0,0,.18)}
+#prog.dark i::after{background:#111}
+
+/* grain */
+.grain{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.09;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+
+/* type */
+.kick{font-family:var(--disp);font-weight:500;font-size:calc(var(--u)*3.4);letter-spacing:.02em;text-transform:uppercase;opacity:.85;margin-bottom:calc(var(--u)*4)}
+.h{font-family:var(--disp);font-weight:900;line-height:.98;letter-spacing:-.02em;font-size:calc(var(--u)*10.5)}
+.h.xl{font-size:calc(var(--u)*15.5)}
+.h.md{font-size:calc(var(--u)*8)}
+.h.sm{font-size:calc(var(--u)*6.4)}
+.big{font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*19);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.p{font-size:calc(var(--u)*4.6);line-height:1.38;font-weight:700;margin-top:calc(var(--u)*5)}
+.p b{font-weight:800}
+.small{font-size:calc(var(--u)*3.5);font-weight:700;opacity:.75;margin-top:calc(var(--u)*4)}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block}
+.js .ln>span{transform:translateY(110%)}
+.on .ln>span{animation:rise .95s var(--ease) both;animation-delay:var(--d,0s)}
+.js .rv{opacity:0}
+.on .rv{animation:up .9s var(--ease) both;animation-delay:var(--d,0s)}
+.on .pop{animation:pop .7s var(--spring) both;animation-delay:var(--d,0s)}
+.js .pop{opacity:0}
+.outline{color:var(--sc,var(--fg))!important}
+@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(calc(var(--u)*9))}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes marqR{from{transform:translateX(-50%)}to{transform:none}}
+@keyframes d1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18%,12%) scale(1.15)}66%{transform:translate(-12%,20%) scale(.9)}}
+@keyframes d2{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-20%,-10%) scale(.85)}66%{transform:translate(10%,-18%) scale(1.2)}}
+@keyframes d3{0%,100%{transform:translate(0,0) scale(1.1)}50%{transform:translate(14%,-14%) scale(.9)}}
+@keyframes fall{from{transform:translate3d(0,-15vh,0) rotate(0)}to{transform:translate3d(0,115vh,0) rotate(var(--r,200deg))}}
+@keyframes floatUp{from{transform:translate3d(0,110svh,0)}to{transform:translate3d(var(--x,0),-30svh,0)}}
+@keyframes pulse{from{transform:scale(.15);opacity:.9}to{transform:scale(1.6);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(calc(var(--u)*-3)) rotate(calc(var(--rot,0deg) * -1))}}
+@keyframes barX{from{transform:scaleX(0)}}
+@keyframes barY{from{transform:scaleY(0)}}
+@keyframes heart{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.1)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(-10px);opacity:.5}}
+@keyframes drop{0%{transform:translateY(-60svh)}70%{transform:translateY(0)}85%{transform:translateY(-14px)}100%{transform:none}}
+
+/* shapes */
+.blob{position:absolute;width:120%;aspect-ratio:1;border-radius:50%;will-change:transform}
+.ring{position:absolute;border-radius:50%;will-change:transform}
+.marq{position:absolute;left:0;white-space:nowrap;font-family:var(--disp);font-weight:900;will-change:transform;line-height:1}
+.marq span{display:inline-block;padding-right:.4em}
+
+/* bars */
+.vs{margin-top:calc(var(--u)*7);display:grid;gap:calc(var(--u)*5)}
+.vs .row .nm{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*4.4);margin-bottom:calc(var(--u)*2)}
+.vs .row .nm b{font-weight:900;font-size:calc(var(--u)*6.4);font-variant-numeric:tabular-nums}
+.track{height:calc(var(--u)*9);border-radius:999px;background:rgba(0,0,0,.12);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--bc,currentColor);transform-origin:left;transform:scaleX(var(--v))}
+.on .track i{animation:barX 1.4s var(--ease) both;animation-delay:var(--d,.3s)}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*6)}
+.bb{max-width:82%;padding:calc(var(--u)*3) calc(var(--u)*4.2);border-radius:calc(var(--u)*5.5);font-size:calc(var(--u)*4.5);font-weight:700;line-height:1.3;transform-origin:left bottom}
+.js .bb{opacity:0}
+.bb.a{align-self:flex-start;background:var(--ca,#fff);color:var(--ta,#111);border-bottom-left-radius:calc(var(--u)*1.2)}
+.bb.p{align-self:flex-end;background:var(--cp,#111);color:var(--tp,#fff);border-bottom-right-radius:calc(var(--u)*1.2);transform-origin:right bottom}
+.on .bb{animation:pop .6s var(--spring) both;animation-delay:var(--d,0s)}
+.who{display:flex;justify-content:space-between;font-family:var(--disp);font-size:calc(var(--u)*3);font-weight:700;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.date{font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.2);text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+
+/* lists */
+.lst{display:grid;gap:calc(var(--u)*3.4);margin-top:calc(var(--u)*7)}
+.lst .it{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*3);border-bottom:2px solid currentColor;padding-bottom:calc(var(--u)*2.4)}
+.lst .it span{font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*5.2);line-height:1.1}
+.lst .it b{font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*7);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lst .it small{display:block;font-family:var(--body);font-weight:700;font-size:calc(var(--u)*3.3);opacity:.7;margin-top:2px}
+
+.hint{position:absolute;bottom:calc(env(safe-area-inset-bottom) + var(--u)*8);left:0;right:0;text-align:center;font-family:var(--disp);font-size:calc(var(--u)*3);letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.hint i{display:block;font-style:normal;font-size:calc(var(--u)*6);animation:hint 1.6s ease-in-out infinite}
+
+.chip{display:inline-block;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.2);padding:calc(var(--u)*1.6) calc(var(--u)*3.4);border-radius:999px;background:var(--fg);color:var(--bg);text-transform:uppercase;letter-spacing:.06em}
+
+/* months */
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:calc(var(--u)*1.4);align-items:end;height:calc(var(--u)*46);margin-top:calc(var(--u)*7)}
+.months div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.months i{display:block;width:100%;border-radius:calc(var(--u)*1.6) calc(var(--u)*1.6) 3px 3px;background:currentColor;opacity:.55;transform-origin:bottom;height:var(--h)}
+.months i.hi{opacity:1;background:var(--ac)}
+.on .months i{animation:barY 1.1s var(--ease) both;animation-delay:var(--d)}
+.months span{font-family:var(--disp);font-size:calc(var(--u)*2.5);font-weight:700;opacity:.75}
+
+/* timeline */
+.tl{display:grid;gap:calc(var(--u)*2.2);margin-top:calc(var(--u)*5)}
+.tl div{display:grid;grid-template-columns:calc(var(--u)*13) 1fr;align-items:baseline;font-size:calc(var(--u)*3.75);font-weight:700;line-height:1.25}
+.tl b{font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*3.6);color:var(--ac)}
+
+button.again{margin-top:calc(var(--u)*9);font:inherit;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.8);padding:calc(var(--u)*3.6) calc(var(--u)*7);border-radius:999px;border:0;background:#fff;color:#111;cursor:pointer}
+
+@media (prefers-reduced-motion: reduce){
+  .bg *{animation:none!important}
+}
+@media (min-width:600px){
+  body{display:flex;align-items:center}
+  #feed{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 40px 120px rgba(0,0,0,.6)}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="grain"></div>
+<main id="feed">
+
+<!-- 1 · INTRO -->
+<section class="s" style="--bg:#0B0B12;--fg:#fff" data-dark="0">
+  <div class="bg">
+    <div class="blob" style="top:-30%;left:-40%;background:radial-gradient(circle,#FF3EA5 0%,rgba(255,62,165,0) 62%);animation:d1 14s ease-in-out infinite"></div>
+    <div class="blob" style="bottom:-35%;right:-45%;background:radial-gradient(circle,#4B4BFF 0%,rgba(75,75,255,0) 62%);animation:d2 17s ease-in-out infinite"></div>
+    <div class="blob" style="top:20%;left:10%;width:80%;background:radial-gradient(circle,#C6FF3D 0%,rgba(198,255,61,0) 60%);opacity:.75;animation:d3 12s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv" style="--d:.1s">Паша + Алина · Telegram</div>
+    <div class="h xl">
+      <span class="ln"><span style="--d:.2s">НАШ</span></span>
+      <span class="ln"><span style="--d:.3s">2026</span></span>
+      <span class="ln"><span class="outline" style="--d:.4s;--sc:#C6FF3D">WRAP</span></span>
+      <span class="ln"><span class="outline" style="--d:.5s;--sc:#FF3EA5">PED</span></span>
+    </div>
+    <p class="p rv" style="--d:.9s">Год в переписке: сообщения, кружочки, Федя, Тибо, хлеб и кое-что ещё.</p>
+  </div>
+  <div class="hint rv" style="--d:1.4s"><i>↑</i>листай вверх</div>
+</section>
+
+<!-- 2 · TOTAL -->
+<section class="s" style="--bg:#3D2BFF;--fg:#E8FF59">
+  <div class="bg">
+    <div class="ring" style="width:150%;aspect-ratio:1;left:-25%;top:12%;background:conic-gradient(from 0deg,#3D2BFF,#FF3EA5,#E8FF59,#3D2BFF);animation:spin 18s linear infinite;opacity:.55"></div>
+    <div class="ring" style="width:118%;aspect-ratio:1;left:-9%;top:28%;background:#3D2BFF"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">За этот год мы отправили друг другу</div>
+    <div class="big rv" style="--d:.15s"><span data-count="13403">13 403</span></div>
+    <div class="h md rv" style="--d:.3s">сообщения</div>
+    <p class="p rv" style="--d:.9s">Это <b>≈38 в день</b>. Каждый день.<br>Из 355 дней года мы молчали всего <b>8</b>.</p>
+  </div>
+</section>
+
+<!-- 3 · WHO WROTE MORE -->
+<section class="s" style="--bg:#FF4FA0;--fg:#1A0A2E">
+  <div class="bg">
+    <div class="marq loop" style="top:6%;font-size:calc(var(--u)*30);opacity:.12;animation:marq 22s linear infinite"><span>АЛИНА ПАША АЛИНА ПАША</span><span>АЛИНА ПАША АЛИНА ПАША</span></div>
+    <div class="marq loop" style="bottom:4%;font-size:calc(var(--u)*30);opacity:.12;animation:marqR 26s linear infinite"><span>ПАША АЛИНА ПАША АЛИНА</span><span>ПАША АЛИНА ПАША АЛИНА</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Кто больше пишет?</div>
+    <div class="h"><span class="ln"><span style="--d:.1s">Алина.</span></span><span class="ln"><span style="--d:.2s">Без шансов.</span></span></div>
+    <div class="vs">
+      <div class="row rv" style="--d:.4s"><div class="nm">Алина <b data-count="7016">7 016</b></div><div class="track"><i style="--v:1;--bc:#1A0A2E;--d:.5s"></i></div></div>
+      <div class="row rv" style="--d:.55s"><div class="nm">Паша <b data-count="6387">6 387</b></div><div class="track"><i style="--v:.91;--bc:#fff;--d:.65s"></i></div></div>
+    </div>
+    <p class="p rv" style="--d:1.1s">Отрыв — <b>629 сообщений</b>. Паша, соберись.</p>
+  </div>
+</section>
+
+<!-- 4 · CHARACTERS -->
+<section class="s" style="--bg:#F4EDE1;--fg:#141414">
+  <div class="bg">
+    <div class="ring" style="width:52%;aspect-ratio:3/4;right:-10%;top:66%;border-radius:18px;background:#FF5A1F;--rot:8deg;animation:bob 6s ease-in-out infinite"></div>
+    <div class="ring" style="width:46%;aspect-ratio:3/4;right:-2%;top:69%;border-radius:18px;background:#141414;--rot:-5deg;animation:bob 7s ease-in-out infinite .4s"></div>
+    <div class="ring" style="width:40%;aspect-ratio:3/4;right:6%;top:72%;border-radius:18px;background:#FFD23F;--rot:3deg;animation:bob 5.5s ease-in-out infinite .8s"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Всего мы настучали</div>
+    <div class="big rv" style="--d:.15s;font-size:calc(var(--u)*15)"><span data-count="306338">306 338</span></div>
+    <div class="h sm rv" style="--d:.3s">символов</div>
+    <p class="p rv" style="--d:.8s">Это книга на <b>170 страниц</b>.<br>Мы написали роман. Жанр — «купи хлеб».</p>
+    <p class="small rv" style="--d:1.1s">Алина — 161 421 · Паша — 144 917</p>
+  </div>
+</section>
+
+<!-- 5 · LONGEST -->
+<section class="s" style="--bg:#141414;--fg:#F4EDE1">
+  <div class="bg">
+    <div class="marq loop" style="top:10%;font-size:calc(var(--u)*13);color:#FF5A1F;opacity:.9;animation:marq 16s linear infinite"><span>ГРЕЧКА УМАМИ ✦ ГРЕЧКА УМАМИ ✦</span><span>ГРЕЧКА УМАМИ ✦ ГРЕЧКА УМАМИ ✦</span></div>
+    <div class="marq loop outline" style="bottom:9%;font-size:calc(var(--u)*13);--sc:#C6FF3D;animation:marqR 19s linear infinite"><span>ТЗ НА СКАМЕЙКИ ✦ ТЗ НА СКАМЕЙКИ ✦</span><span>ТЗ НА СКАМЕЙКИ ✦ ТЗ НА СКАМЕЙКИ ✦</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Самые длинные сообщения года</div>
+    <div class="lst" style="margin-top:calc(var(--u)*3)">
+      <div class="it rv" style="--d:.2s"><span>Алина<small>рецепт гречки умами</small></span><b data-count="3957">3 957</b></div>
+      <div class="it rv" style="--d:.4s"><span>Паша<small>ТЗ на изготовление скамеек под окнами</small></span><b data-count="3674">3 674</b></div>
+    </div>
+    <p class="p rv" style="--d:.9s">Символов. У одной — еда. У другого — техническое задание. Брак — это баланс.</p>
+  </div>
+</section>
+
+<!-- 6 · FEDYA -->
+<section class="s" style="--bg:#FF6A13;--fg:#2A0E4A">
+  <div class="bg" style="color:#2A0E4A">
+    <div class="marq loop outline" style="top:3%;font-size:calc(var(--u)*17);opacity:.35;animation:marq 14s linear infinite"><span>ФЕДЯ ФЕДЕ ФЕДИ ФЕДЮ</span><span>ФЕДЯ ФЕДЕ ФЕДИ ФЕДЮ</span></div>
+    <div class="marq loop outline" style="top:17%;font-size:calc(var(--u)*17);opacity:.35;animation:marqR 17s linear infinite"><span>ФЕДЕЙ ФЁДОР ФЕДОРКА</span><span>ФЕДЕЙ ФЁДОР ФЕДОРКА</span></div>
+    <div class="marq loop outline" style="bottom:3%;font-size:calc(var(--u)*17);opacity:.35;animation:marq 15s linear infinite"><span>ФЕДЕНЬКА ФЕДОРОК ФЕДЯ</span><span>ФЕДЕНЬКА ФЕДОРОК ФЕДЯ</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Главный герой года</div>
+    <div class="h"><span class="ln"><span style="--d:.1s">Федя</span></span></div>
+    <div class="big rv" style="--d:.3s"><span data-count="258">258</span></div>
+    <div class="h sm rv" style="--d:.4s">упоминаний</div>
+    <p class="p rv" style="--d:.9s">Во всех падежах: Федя, Феде, Федю, Фёдор, Федорка, Феденька…<br>Алина — <b>155</b>, Паша — <b>103</b>.</p>
+  </div>
+</section>
+
+<!-- 7 · FEDYA QUOTE -->
+<section class="s" style="--bg:#00A3FF;--fg:#04122B;--ca:#04122B;--ta:#fff;--cp:#fff;--tp:#04122B">
+  <div class="bg">
+    <div class="blob" style="top:-40%;right:-50%;background:radial-gradient(circle,#B7F0FF 0%,rgba(183,240,255,0) 60%);animation:d2 13s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="date rv">8 октября · Алина пересказывает</div>
+    <div class="h sm rv" style="--d:.1s;margin-top:calc(var(--u)*3)">Цитата года от Феди</div>
+    <div class="who rv" style="--d:.3s;margin-top:calc(var(--u)*6)"><span>Мама</span><span>Федя</span></div>
+    <div class="chat" style="margin-top:calc(var(--u)*2)">
+      <div class="bb p" style="--d:.6s">мам, а ты знаешь французский?</div>
+      <div class="bb a" style="--d:1.4s">нет</div>
+      <div class="bb p" style="--d:2.2s;font-size:calc(var(--u)*6.2)">а я уже знаю 😎</div>
+    </div>
+    <p class="small rv" style="--d:3s">Ему 4. И он почти сам досчитал до 10 по-английски.</p>
+  </div>
+</section>
+
+<!-- 8 · TIBO -->
+<section class="s" style="--bg:#0E5E44;--fg:#FFE14D">
+  <div class="bg">
+    <div class="ring loop" style="width:90%;aspect-ratio:1;left:5%;top:30%;border:3px solid #FFE14D;animation:pulse 3s ease-out infinite"></div>
+    <div class="ring loop" style="width:90%;aspect-ratio:1;left:5%;top:30%;border:3px solid #FFE14D;animation:pulse 3s ease-out infinite 1s"></div>
+    <div class="ring loop" style="width:90%;aspect-ratio:1;left:5%;top:30%;border:3px solid #FFE14D;animation:pulse 3s ease-out infinite 2s"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">А ещё у нас есть собака</div>
+    <div class="h"><span class="ln"><span style="--d:.1s">Тибо</span></span></div>
+    <div class="big rv" style="--d:.3s"><span data-count="51">51</span></div>
+    <div class="h sm rv" style="--d:.4s">упоминание</div>
+    <p class="p rv" style="--d:.9s">В пять раз реже Феди, зато с какими эпитетами:</p>
+    <p class="p rv" style="--d:1.2s;font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*5.6)">«Тибо воет как скотина»<br>«лаяет как шальной»</p>
+    <p class="small rv" style="--d:1.5s">— Алина, с любовью</p>
+  </div>
+</section>
+
+<!-- 9 · PHOTOS -->
+<section class="s" style="--bg:#C6FF3D;--fg:#111">
+  <div class="bg" id="cards"></div>
+  <div class="c">
+    <div class="kick rv">Фотоальбом года</div>
+    <div class="big rv" style="--d:.15s"><span data-count="1347">1 347</span></div>
+    <div class="h md rv" style="--d:.3s">фото</div>
+    <p class="p rv" style="--d:.9s">Алина — <b>630</b>, Паша — <b>549</b>.<br>И ещё <b>168</b> переслали из других чатов.<br>Плюс <b>128</b> видео.</p>
+  </div>
+</section>
+
+<!-- 10 · ROUNDS -->
+<section class="s" style="--bg:#6C2BFF;--fg:#fff">
+  <div class="bg" id="bubbles"></div>
+  <div class="c">
+    <div class="kick rv">Король кружочков</div>
+    <div class="big rv" style="--d:.15s"><span data-count="214">214</span></div>
+    <div class="h md rv" style="--d:.3s">кружочков</div>
+    <div class="vs">
+      <div class="row rv" style="--d:.5s"><div class="nm">Паша <b>202</b></div><div class="track" style="background:rgba(255,255,255,.18)"><i style="--v:1;--bc:#FF9BE0;--d:.6s"></i></div></div>
+      <div class="row rv" style="--d:.65s"><div class="nm">Алина <b>12</b></div><div class="track" style="background:rgba(255,255,255,.18)"><i style="--v:.06;--bc:#fff;--d:.75s"></i></div></div>
+    </div>
+    <p class="p rv" style="--d:1.1s">94% всех кружочков снял Паша. В основном — Федю.</p>
+  </div>
+</section>
+
+<!-- 11 · EMOJI -->
+<section class="s" style="--bg:#FFD23F;--fg:#1D1D1D">
+  <div class="bg" id="rain"></div>
+  <div class="c">
+    <div class="kick rv">Кто чаще ставит смайлики?</div>
+    <div class="h"><span class="ln"><span style="--d:.1s">Алина.</span></span><span class="ln"><span style="--d:.2s">В 6 раз.</span></span></div>
+    <div class="vs">
+      <div class="row rv" style="--d:.4s"><div class="nm">Алина <b data-count="475">475</b></div><div class="track"><i style="--v:1;--bc:#1D1D1D;--d:.5s"></i></div></div>
+      <div class="row rv" style="--d:.55s"><div class="nm">Паша <b data-count="81">81</b></div><div class="track"><i style="--v:.17;--bc:#FF5A1F;--d:.65s"></i></div></div>
+    </div>
+    <p class="p rv" style="--d:1s">Смайлик года — 😂. Алина поставила его <b>138 раз</b>.<br>Любимый у Паши — 💝. Целых 6 раз.</p>
+  </div>
+</section>
+
+<!-- 12 · BRACKETS -->
+<section class="s" style="--bg:#00C2B8;--fg:#04201F">
+  <div class="bg">
+    <div class="marq loop" style="top:-2%;font-size:calc(var(--u)*44);opacity:.14;animation:marq 9s linear infinite"><span>))))))))</span><span>))))))))</span></div>
+    <div class="marq loop" style="bottom:-4%;font-size:calc(var(--u)*44);opacity:.14;animation:marqR 11s linear infinite"><span>))))))))</span><span>))))))))</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Скобочки — это тоже смайлики</div>
+    <div class="lst">
+      <div class="it rv" style="--d:.2s"><span>Алина поставила «)»</span><b data-count="1061">1 061</b></div>
+      <div class="it rv" style="--d:.35s"><span>Паша поставил «)»</span><b data-count="667">667</b></div>
+      <div class="it rv" style="--d:.5s"><span>«Ахах» и «ржу» у Алины</span><b data-count="35">35</b></div>
+      <div class="it rv" style="--d:.65s"><span>«Ахах» и «ржу» у Паши</span><b data-count="6">6</b></div>
+    </div>
+    <p class="p rv" style="--d:1s">Паша смеётся молча. Скобочкой.</p>
+  </div>
+</section>
+
+<!-- 13 · CLOCK -->
+<section class="s" style="--bg:#0A0F2E;--fg:#fff">
+  <div class="bg">
+    <div class="blob" style="top:-30%;left:-30%;width:100%;background:radial-gradient(circle,rgba(124,245,255,.35) 0%,rgba(124,245,255,0) 60%);animation:d1 16s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Когда мы пишем</div>
+    <svg id="clock" viewBox="-100 -100 200 200" style="width:72%;margin:0 auto calc(var(--u)*4);display:block" class="rv"></svg>
+    <div class="h sm rv" style="--d:.2s">Пик — <span style="color:#FF7AD9">10 утра</span></div>
+    <p class="p rv" style="--d:.8s">🦉 Сова — <b>Алина</b>: 171 сообщение после 23:00 (у Паши — 103).<br>🐓 Жаворонок — <b>Паша</b>: 56 сообщений до 8 утра (у Алины — 35).</p>
+  </div>
+</section>
+
+<!-- 14 · SPEED -->
+<section class="s" style="--bg:#FF3B3B;--fg:#FFF2E0">
+  <div class="bg">
+    <div class="ring" style="width:160%;aspect-ratio:1;left:-30%;top:-20%;background:repeating-conic-gradient(from 0deg,rgba(255,242,224,.12) 0deg 6deg,transparent 6deg 18deg);animation:spin 30s linear infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Скорость ответа</div>
+    <div class="lst" style="margin-top:0">
+      <div class="it rv" style="--d:.15s"><span>Алина</span><b><span data-count="35">35</span> сек</b></div>
+      <div class="it rv" style="--d:.3s"><span>Паша</span><b><span data-count="37">37</span> сек</b></div>
+    </div>
+    <div class="h md rv" style="--d:.7s;margin-top:calc(var(--u)*7)">Разница — 2 секунды.</div>
+    <p class="p rv" style="--d:1s">Медианное время ответа. 60% ответов — быстрее минуты. Идеальная синхронизация.</p>
+    <p class="small rv" style="--d:1.3s">Зато «ответить» на конкретное сообщение Алина жмёт в 2,5 раза чаще: 658 против 256.</p>
+  </div>
+</section>
+
+<!-- 15 · PASHA VOCAB -->
+<section class="s" style="--bg:#111;--fg:#C6FF3D">
+  <div class="bg">
+    <div class="marq loop outline" style="top:4%;font-size:calc(var(--u)*20);opacity:.25;animation:marq 12s linear infinite"><span>УГУ АГА УГУ АГА</span><span>УГУ АГА УГУ АГА</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Словарь Паши</div>
+    <div class="lst">
+      <div class="it rv" style="--d:.15s"><span>«Угу» / «Ага»<small>одним словом, целым сообщением</small></span><b data-count="136">136</b></div>
+      <div class="it rv" style="--d:.3s"><span>«Выхожу» / «Выезжаю» / «Еду»</span><b data-count="124">124</b></div>
+      <div class="it rv" style="--d:.45s"><span>«Алин…»</span><b data-count="90">90</b></div>
+      <div class="it rv" style="--d:.6s"><span>«Откроешь?»<small>ключи — для слабаков</small></span><b data-count="10">10</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 · ALINA VOCAB -->
+<section class="s" style="--bg:#FF9BD2;--fg:#26001A">
+  <div class="bg">
+    <div class="marq loop outline" style="bottom:3%;font-size:calc(var(--u)*20);opacity:.25;animation:marqR 13s linear infinite"><span>ГОСПОДИ ПЛИЗ ГОСПОДИ ПЛИЗ</span><span>ГОСПОДИ ПЛИЗ ГОСПОДИ ПЛИЗ</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Словарь Алины</div>
+    <div class="lst" style="margin-top:calc(var(--u)*4)">
+      <div class="it rv" style="--d:.15s"><span>«Плиз» / «пожалуйста»<small>у Паши — 9</small></span><b data-count="97">97</b></div>
+      <div class="it rv" style="--d:.3s"><span>«Купи» / «возьми»</span><b data-count="72">72</b></div>
+      <div class="it rv" style="--d:.45s"><span>«Как дела?»</span><b data-count="55">55</b></div>
+      <div class="it rv" style="--d:.6s"><span>«Ты где?» / «Когда домой?»</span><b data-count="39">39</b></div>
+      <div class="it rv" style="--d:.75s"><span>«Господи»</span><b data-count="28">28</b></div>
+      <div class="it rv" style="--d:.9s"><span>«Обалдеть»<small>у Паши — ноль. Ни разу.</small></span><b data-count="22">22</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · SWEAR -->
+<section class="s" style="--bg:#E10600;--fg:#fff">
+  <div class="bg">
+    <div class="marq loop" style="top:8%;font-size:calc(var(--u)*24);color:#000;opacity:.85;animation:marq 7s linear infinite"><span>#@%&! ★ #@%&! ★</span><span>#@%&! ★ #@%&! ★</span></div>
+    <div class="marq loop" style="bottom:6%;font-size:calc(var(--u)*24);color:#000;opacity:.85;animation:marqR 8s linear infinite"><span>&!%#@ ★ &!%#@ ★</span><span>&!%#@ ★ &!%#@ ★</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Крепкие словечки</div>
+    <div class="vs" style="margin-top:0">
+      <div class="row rv" style="--d:.2s"><div class="nm">Алина <b data-count="33">33</b></div><div class="track" style="background:rgba(0,0,0,.25)"><i style="--v:1;--bc:#000;--d:.3s"></i></div></div>
+      <div class="row rv" style="--d:.35s"><div class="nm">Паша <b data-count="11">11</b></div><div class="track" style="background:rgba(0,0,0,.25)"><i style="--v:.33;--bc:#fff;--d:.45s"></i></div></div>
+    </div>
+    <p class="p rv" style="--d:.9s">Алина ругается в 3 раза чаще.<br>Исключительно по делу. И на Тибо.</p>
+  </div>
+</section>
+
+<!-- 18 · MAPS -->
+<section class="s" style="--bg:#1F5BFF;--fg:#fff">
+  <div class="bg" id="pins" style="background-image:radial-gradient(rgba(255,255,255,.22) 1.5px,transparent 1.6px);background-size:22px 22px"></div>
+  <div class="c">
+    <div class="kick rv">Штурман семьи</div>
+    <div class="big rv" style="--d:.15s"><span data-count="99">99</span></div>
+    <div class="h sm rv" style="--d:.3s">ссылок на Google Maps от Алины</div>
+    <p class="p rv" style="--d:.9s">У Паши — 25. Куда ехать, где поесть, что посмотреть — решает Алина. Паша отвечает «Выезжаю».</p>
+  </div>
+</section>
+
+<!-- 19 · CALLS -->
+<section class="s" style="--bg:#FF8A00;--fg:#1B0B00">
+  <div class="bg">
+    <div class="ring loop" style="width:70%;aspect-ratio:1;right:-20%;top:8%;border:4px solid #1B0B00;animation:pulse 2.4s ease-out infinite"></div>
+    <div class="ring loop" style="width:70%;aspect-ratio:1;right:-20%;top:8%;border:4px solid #1B0B00;animation:pulse 2.4s ease-out infinite .8s"></div>
+    <div class="ring loop" style="width:70%;aspect-ratio:1;right:-20%;top:8%;border:4px solid #1B0B00;animation:pulse 2.4s ease-out infinite 1.6s"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Звонки в Telegram</div>
+    <div class="big rv" style="--d:.15s"><span data-count="11">11</span></div>
+    <div class="h sm rv" style="--d:.3s">звонков за весь год</div>
+    <p class="p rv" style="--d:.8s">Суммарно — <b>23 минуты</b>. Самый длинный — 7,5 минут.</p>
+    <p class="p rv" style="--d:1.1s">Зачем звонить, если можно записать кружочек.</p>
+  </div>
+</section>
+
+<!-- 20 · MONTHS -->
+<section class="s" style="--bg:#2A0055;--fg:#fff;--ac:#FF3EA5">
+  <div class="bg">
+    <div class="blob" style="bottom:-50%;left:-30%;background:radial-gradient(circle,rgba(255,62,165,.55) 0%,rgba(255,62,165,0) 60%);animation:d2 15s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Год по месяцам</div>
+    <div class="h sm rv" style="--d:.1s">Самый болтливый месяц — <span style="color:#FF3EA5">июнь</span></div>
+    <div class="months" id="months"></div>
+    <p class="p rv" style="--d:1.2s">Самый болтливый день — <b>24 июня</b>, 201 сообщение. Жара, Паша едет за бассейном, Алина выбирает ему куртку.</p>
+    <p class="small rv" style="--d:1.5s">По понедельникам пишем в 3,4 раза больше, чем по воскресеньям. Потому что по воскресеньям мы рядом.</p>
+  </div>
+</section>
+
+<!-- 21 · SILENCE -->
+<section class="s" style="--bg:#120A1F;--fg:#FFD9EC;--ca:#FF9BD2;--ta:#26001A;--cp:#fff;--tp:#120A1F">
+  <div class="bg">
+    <div class="blob" style="top:-20%;left:-20%;width:140%;background:radial-gradient(circle,rgba(255,155,210,.28) 0%,rgba(255,155,210,0) 55%);animation:d3 10s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Самая долгая тишина</div>
+    <div class="big rv" style="--d:.15s;font-size:calc(var(--u)*17)"><span data-count="72">72</span> ч</div>
+    <div class="date rv" style="--d:.4s;margin-top:calc(var(--u)*5)">Началась 24 августа, 00:18</div>
+    <div class="chat" style="margin-top:calc(var(--u)*3)">
+      <div class="bb p" style="--d:.8s">Алин, так тебя люблю!</div>
+      <div class="bb a" style="--d:1.4s">А я тебя)</div>
+    </div>
+    <div class="date rv" style="--d:2.2s;margin-top:calc(var(--u)*6)">Закончилась 27 августа, 00:08</div>
+    <div class="chat" style="margin-top:calc(var(--u)*3)">
+      <div class="bb a" style="--d:2.7s">Паш, принеси пожалуйста кусок хлеба?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · EUROPEAN -->
+<section class="s" style="--bg:#4B4BFF;--fg:#fff;--ca:#fff;--ta:#111;--cp:#C6FF3D;--tp:#111">
+  <div class="bg">
+    <div class="blob" style="bottom:-50%;right:-40%;background:radial-gradient(circle,#C6FF3D 0%,rgba(198,255,61,0) 60%);opacity:.5;animation:d1 14s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Лучшие диалоги года · №1</div>
+    <div class="who rv" style="--d:.1s"><span>Алина</span><span>Паша</span></div>
+    <div class="date rv" style="--d:.15s;margin-top:calc(var(--u)*2)">7 января</div>
+    <div class="chat">
+      <div class="bb p" style="--d:.6s">Я единственный европеец на всем этаже</div>
+      <div class="bb a" style="--d:1.6s;font-size:calc(var(--u)*7)">Ты русский)))</div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · RENOVATION -->
+<section class="s" style="--bg:#FFB800;--fg:#1A1100;--ca:#1A1100;--ta:#FFB800;--cp:#fff;--tp:#1A1100">
+  <div class="bg">
+    <div class="ring" style="width:140%;aspect-ratio:1;left:-20%;top:-30%;background:repeating-linear-gradient(45deg,rgba(26,17,0,.08) 0 20px,transparent 20px 40px);animation:spin 60s linear infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Лучшие диалоги года · №2</div>
+    <div class="date rv" style="--d:.1s">16 марта · итоги ремонта</div>
+    <div class="chat">
+      <div class="bb p" style="--d:.4s">Как думаешь, сколько мы на ремонт потратили</div>
+      <div class="bb a" style="--d:1.1s">100 тыщ?</div>
+      <div class="bb p" style="--d:1.6s">Ну не</div>
+      <div class="bb a" style="--d:2.1s">50?</div>
+      <div class="bb p" style="--d:2.6s">Да</div>
+      <div class="bb p" style="--d:3s;font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*7)">47800</div>
+      <div class="bb a" style="--d:3.7s">Почти ничего не сделали))))</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · SMS CODE -->
+<section class="s" style="--bg:#0B0B12;--fg:#fff;--ca:#FF3EA5;--ta:#fff;--cp:#C6FF3D;--tp:#111">
+  <div class="bg">
+    <div class="marq loop" style="top:12%;font-size:calc(var(--u)*16);color:#fff;opacity:.07;animation:marq 12s linear infinite"><span>●●●●●● ●●●●●● ●●●●●●</span><span>●●●●●● ●●●●●● ●●●●●●</span></div>
+    <div class="marq loop" style="bottom:12%;font-size:calc(var(--u)*16);color:#fff;opacity:.07;animation:marqR 12s linear infinite"><span>●●●●●● ●●●●●● ●●●●●●</span><span>●●●●●● ●●●●●● ●●●●●●</span></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Лучшие диалоги года · №3</div>
+    <div class="date rv" style="--d:.1s">3 августа · Паша присылает код из СМС</div>
+    <div class="chat">
+      <div class="bb p" style="--d:.5s">Написано никому не сообщать</div>
+      <div class="bb a" style="--d:1.3s">Ты уже сообщил</div>
+      <div class="bb p" style="--d:2.1s;font-size:calc(var(--u)*6)">Теперь тебя нужно убить</div>
+    </div>
+  </div>
+</section>
+
+<!-- 25 · ALWAYS -->
+<section class="s" style="--bg:#24123A;--fg:#FFD27A;--ca:#FFD27A;--ta:#24123A;--cp:#3B2160;--tp:#FFD27A">
+  <div class="bg" id="stars"></div>
+  <div class="c" style="text-align:center">
+    <div class="kick rv">Лучшие диалоги года · №4</div>
+    <div class="date rv" style="--d:.1s">4 мая</div>
+    <div class="chat" style="margin-top:calc(var(--u)*10)">
+      <div class="bb p" style="--d:.6s;font-size:calc(var(--u)*6)">After all these years</div>
+      <div class="bb a" style="--d:2s;font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*11)">Always</div>
+    </div>
+    <p class="small rv" style="--d:2.9s">⚡ Минута тишины для Северуса.</p>
+  </div>
+</section>
+
+<!-- 26 · AIRCO SAGA -->
+<section class="s" style="--bg:#9FE8FF;--fg:#003A5C;--ca:#003A5C;--ta:#fff;--cp:#fff;--tp:#003A5C">
+  <div class="bg" id="snow"></div>
+  <div class="c">
+    <div class="kick rv">Сага года: охота на кондей</div>
+    <div class="date rv" style="--d:.1s">13 июля</div>
+    <div class="chat" style="margin-top:calc(var(--u)*3)">
+      <div class="bb p" style="--d:.4s">Я нашел кондей. В двух с половиной часах езды от дома)</div>
+      <div class="bb a" style="--d:1.1s">Супер поймал)</div>
+      <div class="bb p" style="--d:1.7s">Ещё не поймал</div>
+    </div>
+    <div class="date rv" style="--d:2.3s;margin-top:calc(var(--u)*6)">5 августа · спустя 3 недели и кучу ботов</div>
+    <div class="chat" style="margin-top:calc(var(--u)*3)">
+      <div class="bb a" style="--d:2.7s">Кондей?</div>
+      <div class="bb p" style="--d:3.1s">Yes</div>
+      <div class="bb p" style="--d:3.5s">До сих пор поверить не могу</div>
+      <div class="bb a" style="--d:4s;font-size:calc(var(--u)*6)">Ура пашуль!!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · FANTASY LEAGUE -->
+<section class="s" style="--bg:#00A85A;--fg:#fff">
+  <div class="bg" style="background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 60px,transparent 60px 120px)">
+    <div class="ring" style="width:80%;aspect-ratio:1;left:10%;top:38%;border:3px solid rgba(255,255,255,.25)"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Фэнтези-лига ЧМ-2026 · 19 июня</div>
+    <div class="h sm"><span class="ln"><span style="--d:.1s">Паша смотрит футбол.</span></span><span class="ln"><span style="--d:.2s;color:#FFE14D">Алина выигрывает лигу.</span></span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*3);margin-top:calc(var(--u)*9);height:calc(var(--u)*62)">
+      <div style="flex:1;text-align:center"><div class="pop" style="--d:1.3s;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.4);margin-bottom:8px">кто-то</div><div class="podium" style="height:calc(var(--u)*24);--d:.7s;background:rgba(255,255,255,.35)">2</div></div>
+      <div style="flex:1.2;text-align:center"><div class="pop" style="--d:1.6s;font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*3.6);margin-bottom:8px">Alinka-pipipka<br>150</div><div class="podium" style="height:calc(var(--u)*36);--d:.5s;background:#FFE14D;color:#00532C">1</div></div>
+      <div style="flex:1;text-align:center"><div class="pop" style="--d:1.9s;font-family:var(--disp);font-weight:700;font-size:calc(var(--u)*3.4);margin-bottom:8px">Pavel san<br>130</div><div class="podium" style="height:calc(var(--u)*16);--d:.9s;background:#fff;color:#00532C">3</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 · SERVICE REQUESTS -->
+<section class="s" style="--bg:#141414;--fg:#fff">
+  <div class="bg">
+    <div class="blob" style="top:-40%;right:-50%;background:radial-gradient(circle,rgba(255,62,165,.45) 0%,rgba(255,62,165,0) 60%);animation:d1 13s ease-in-out infinite"></div>
+    <div class="blob" style="bottom:-45%;left:-50%;background:radial-gradient(circle,rgba(198,255,61,.35) 0%,rgba(198,255,61,0) 60%);animation:d2 15s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Служба поддержки брака</div>
+    <div class="h sm rv" style="--d:.1s;color:#FF3EA5">Алина → Паше</div>
+    <p class="p rv" style="--d:.25s;margin-top:calc(var(--u)*2);font-family:var(--disp);font-size:calc(var(--u)*6.4)">«Код плиз»</p>
+    <p class="small rv" style="--d:.35s;margin-top:4px">почти каждый месяц, с августа и до декабря</p>
+    <div class="h sm rv" style="--d:.6s;color:#C6FF3D;margin-top:calc(var(--u)*9)">Паша → Алине</div>
+    <p class="p rv" style="--d:.75s;margin-top:calc(var(--u)*2);font-family:var(--disp);font-size:calc(var(--u)*5)">«Алин, а можешь ещё в одной сессии включить remote control?»</p>
+    <p class="small rv" style="--d:.9s;margin-top:4px">ноябрь, регулярно. Алина теперь умеет в Claude Code.</p>
+  </div>
+</section>
+
+<!-- 29 · TIMELINE -->
+<section class="s" style="--bg:#F4EDE1;--fg:#141414;--ac:#FF3EA5">
+  <div class="c">
+    <div class="kick rv">2026 коротко</div>
+    <div class="tl">
+      <div class="rv" style="--d:.05s"><b>ЯНВ</b>Санки с Marktplaats — Паша быстрее ещё девяти покупателей</div>
+      <div class="rv" style="--d:.12s"><b>ФЕВ</b>Москва, Пушкинский и переезд</div>
+      <div class="rv" style="--d:.19s"><b>МАР</b>Ремонт за 47 800 € и табличка «Familie Shimanskii»</div>
+      <div class="rv" style="--d:.26s"><b>АПР</b>Феде 4 — в музее поездов уже взрослый тариф. Новый велик</div>
+      <div class="rv" style="--d:.33s"><b>МАЙ</b>Комикон с Федей, Антверпен. Арсенал — чемпион!</div>
+      <div class="rv" style="--d:.40s"><b>ИЮН</b>Жара, бассейн и Alinka-pipipka на первом месте</div>
+      <div class="rv" style="--d:.47s"><b>ИЮЛ</b>Великая охота на кондей</div>
+      <div class="rv" style="--d:.54s"><b>АВГ</b>Кондей пойман. Ура пашуль!!</div>
+      <div class="rv" style="--d:.61s"><b>СЕН</b>Планируем «бебимун»</div>
+      <div class="rv" style="--d:.68s"><b>ОКТ</b>Федя «уже знает французский». Под столом пробежала мышь</div>
+      <div class="rv" style="--d:.75s"><b>НОЯ</b>Синт-Мартен с фонариком и Синтерклаас</div>
+      <div class="rv" style="--d:.82s"><b>ДЕК</b>«Мышь задала темп выходным»</div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 · NAMES -->
+<section class="s" style="--bg:#FFC2D6;--fg:#3B0A23;--ca:#3B0A23;--ta:#FFE4EE;--cp:#fff;--tp:#3B0A23">
+  <div class="bg">
+    <div class="blob" style="top:-30%;left:-40%;background:radial-gradient(circle,#FFE2B8 0%,rgba(255,226,184,0) 60%);animation:d1 15s ease-in-out infinite"></div>
+    <div class="blob" style="bottom:-40%;right:-40%;background:radial-gradient(circle,#FF8FB8 0%,rgba(255,143,184,0) 60%);animation:d2 17s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">17 декабря · самый важный спор года</div>
+    <div class="chat">
+      <div class="bb a" style="--d:.5s">нету имени для девчочки блин!</div>
+      <div class="bb p" style="--d:1.3s;font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*7)">София</div>
+      <div class="bb a" style="--d:2s">оно как видишь у всех</div>
+      <div class="bb p" style="--d:2.6s">ну и че теперь</div>
+      <div class="bb p" style="--d:3s">мы в Нидерландах</div>
+    </div>
+  </div>
+</section>
+
+<!-- 31 · BIG NEWS -->
+<section class="s" style="--bg:#FFD9B0;--fg:#3B0A23">
+  <div class="bg">
+    <div class="blob" style="top:-20%;left:-30%;width:150%;background:radial-gradient(circle,#FFB4C8 0%,rgba(255,180,200,0) 58%);animation:d3 9s ease-in-out infinite"></div>
+  </div>
+  <div class="c" style="text-align:center">
+    <div class="pop" style="--d:.2s;font-size:calc(var(--u)*22);line-height:1;position:relative;display:inline-block"><i class="ring loop" style="inset:-70%;border:2px solid #3B0A23;opacity:.5;animation:pulse 4s ease-out infinite"></i><i class="ring loop" style="inset:-70%;border:2px solid #3B0A23;opacity:.5;animation:pulse 4s ease-out infinite 2s"></i><span class="loop" style="display:inline-block;position:relative;animation:heart 1.6s ease-in-out infinite">🩷</span></div>
+    <div class="kick rv" style="--d:.5s;margin-top:calc(var(--u)*6)">Главная новость 2026</div>
+    <div class="h md"><span class="ln"><span style="--d:.7s">Скоро нас</span></span><span class="ln"><span style="--d:.85s">будет четверо</span></span></div>
+    <p class="p rv" style="--d:1.5s">Пятеро — если считать Тибо.</p>
+    <p class="small rv" style="--d:1.9s">Её пока нет в чате. Но в 2027 о ней будет больше всего сообщений — даже больше, чем о Феде.</p>
+  </div>
+</section>
+
+<!-- 32 · OUTRO -->
+<section class="s" style="--bg:#0B0B12;--fg:#fff">
+  <div class="bg">
+    <div class="blob" style="top:-30%;right:-40%;background:radial-gradient(circle,#FF3EA5 0%,rgba(255,62,165,0) 62%);animation:d2 14s ease-in-out infinite"></div>
+    <div class="blob" style="bottom:-35%;left:-45%;background:radial-gradient(circle,#4B4BFF 0%,rgba(75,75,255,0) 62%);animation:d1 17s ease-in-out infinite"></div>
+    <div class="blob" style="top:30%;left:20%;width:70%;background:radial-gradient(circle,#C6FF3D 0%,rgba(198,255,61,0) 60%);opacity:.6;animation:d3 11s ease-in-out infinite"></div>
+  </div>
+  <div class="c">
+    <div class="kick rv">Спасибо за</div>
+    <div class="big rv" style="--d:.15s"><span data-count="13403">13 403</span></div>
+    <div class="h md"><span class="ln"><span style="--d:.3s">сообщения.</span></span><span class="ln" style="margin-top:.12em"><span class="outline" style="--d:.45s;--sc:#C6FF3D">Жду ещё.</span></span></div>
+    <p class="p rv" style="--d:1s">Люблю тебя.<br>Твой Паша 💝</p>
+    <button class="again rv" style="--d:1.4s" onclick="document.getElementById('feed').scrollTo({top:0,behavior:'smooth'})">↺ Ещё раз</button>
+  </div>
+</section>
+
+</main>
+<style>
+.podium{border-radius:calc(var(--u)*3) calc(var(--u)*3) 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:calc(var(--u)*3);font-family:var(--disp);font-weight:900;font-size:calc(var(--u)*8);color:#fff;transform-origin:bottom}
+.on .podium{animation:barY 1s var(--spring) both;animation-delay:var(--d)}
+.card{position:absolute;width:38%;aspect-ratio:4/5;border-radius:14px;padding:6px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.15);will-change:transform}
+.card::after{content:"";display:block;width:100%;height:78%;border-radius:9px;background:var(--g)}
+.on .card{animation:cardIn .9s var(--spring) both,bob 6s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .9s)}
+@keyframes cardIn{from{transform:translate(var(--fx),var(--fy)) rotate(0)}to{transform:rotate(var(--rot))}}
+.bub{position:absolute;bottom:0;border-radius:50%;will-change:transform;animation:floatUp linear infinite}
+.drop{position:absolute;font-size:calc(var(--u)*8);will-change:transform;animation:fall linear infinite;top:0}
+.pin{position:absolute;width:calc(var(--u)*7);height:calc(var(--u)*7);border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#FF3EA5;opacity:0}
+.pin::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#1F5BFF}
+.on .pin{animation:pinDrop .8s cubic-bezier(.3,1.4,.6,1) both;animation-delay:var(--d)}
+@keyframes pinDrop{from{opacity:0;transform:translateY(-40svh) rotate(-45deg)}to{opacity:.9;transform:rotate(-45deg)}}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFD27A;animation:blink ease-in-out infinite}
+#clock rect{transform-box:fill-box;transform-origin:center bottom}
+.on #clock rect{animation:barY .9s var(--ease) both;animation-delay:var(--d)}
+</style>
+<script>
+(function(){
+  const feed=document.getElementById('feed');
+  const slides=[...document.querySelectorAll('.s')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R=(a,b)=>a+Math.random()*(b-a);
+
+  // progress bar
+  const prog=document.getElementById('prog');
+  slides.forEach(()=>prog.appendChild(document.createElement('i')));
+  const segs=[...prog.children];
+  function isLight(hex){hex=hex.trim().replace('#','');if(hex.length<6)return false;const r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);return (r*299+g*587+b*114)/1000>165}
+
+  // count-up
+  const fmt=n=>n.toLocaleString('ru-RU');
+  function count(el){
+    const to=+el.dataset.count;
+    if(reduce){el.textContent=fmt(to);return}
+    const dur=to>200?1700:1100,t0=performance.now();
+    cancelAnimationFrame(el._raf);
+    const step=t=>{const p=Math.min(1,(t-t0)/dur);const e=p===1?1:1-Math.pow(2,-10*p);el.textContent=fmt(Math.round(to*e));if(p<1)el._raf=requestAnimationFrame(step)};
+    el.textContent='0';
+    setTimeout(()=>{el._raf=requestAnimationFrame(t=>{step(t)})},250);
+  }
+
+  // active slide observer
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      const s=e.target;
+      if(e.isIntersecting&&e.intersectionRatio>=.55){
+        if(!s.classList.contains('on')){
+          s.classList.add('on');
+          s.querySelectorAll('[data-count]').forEach(count);
+          const i=slides.indexOf(s);
+          segs.forEach((g,k)=>g.classList.toggle('done',k<=i));
+          prog.classList.toggle('dark',isLight(getComputedStyle(s).getPropertyValue('--bg')));
+        }
+      }else if(e.intersectionRatio<.05){
+        s.classList.remove('on');
+      }
+    });
+  },{root:feed,threshold:[0,.05,.55]});
+  slides.forEach(s=>io.observe(s));
+  requestAnimationFrame(()=>{if(!document.querySelector('.s.on')){slides[0].classList.add('on');segs[0].classList.add('done')}});
+
+  // photo cards
+  const grads=['linear-gradient(135deg,#FF3EA5,#FFD23F)','linear-gradient(135deg,#4B4BFF,#00C2B8)','linear-gradient(135deg,#FF6A13,#FF3EA5)','linear-gradient(135deg,#6C2BFF,#FF9BD2)','linear-gradient(135deg,#00A85A,#C6FF3D)','linear-gradient(135deg,#141414,#4B4BFF)'];
+  const cards=document.getElementById('cards');
+  [[-6,4,-12],[64,2,10],[70,62,-8],[-8,66,9],[30,80,-4],[78,36,14]].forEach((c,i)=>{
+    const d=document.createElement('div');d.className='card';
+    d.style.cssText=`left:${c[0]}%;top:${c[1]}%;--rot:${c[2]}deg;--g:${grads[i]};--d:${.1+i*.12}s;--fx:${c[0]<40?'-120%':'120%'};--fy:${R(-40,40)}%`;
+    cards.appendChild(d);
+  });
+
+  // round bubbles
+  const bub=document.getElementById('bubbles');
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');b.className='bub';const sz=R(34,110);
+    b.style.cssText=`width:${sz}px;height:${sz}px;left:${R(-5,90)}%;--x:${R(-30,30)}px;animation-duration:${R(7,13)}s;animation-delay:${-R(0,13)}s;background:radial-gradient(circle at 35% 30%,#FFD6F3,#FF9BE0 45%,#B05BFF);opacity:${R(.35,.8)}`;
+    bub.appendChild(b);
+  }
+
+  // emoji rain
+  const rain=document.getElementById('rain');
+  const em=['😂','😂','😂','😅','😇','😭','🥰','😘','🥲','😍','🤪','💝'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');s.className='drop';s.textContent=em[i%em.length];
+    s.style.cssText=`left:${R(-4,92)}%;animation-duration:${R(5,9)}s;animation-delay:${-R(0,9)}s;--r:${R(-260,260)}deg;font-size:calc(var(--u)*${R(6,11).toFixed(1)});opacity:${R(.45,.9)}`;
+    rain.appendChild(s);
+  }
+
+  // map pins
+  const pins=document.getElementById('pins');
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div');p.className='pin';
+    const top=Math.random()<.5?R(4,24):R(72,92);
+    p.style.cssText=`left:${R(4,88)}%;top:${top}%;--d:${(.2+i*.08).toFixed(2)}s`;
+    pins.appendChild(p);
+  }
+
+  // stars
+  const st=document.getElementById('stars');
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${R(0,100)}%;top:${R(0,100)}%;animation-duration:${R(1.5,4)}s;animation-delay:${-R(0,4)}s;transform:scale(${R(.6,1.8)})`;st.appendChild(s)}
+
+  // snow (airco)
+  const sn=document.getElementById('snow');
+  for(let i=0;i<20;i++){const s=document.createElement('span');s.className='drop';s.textContent='❄';s.style.cssText=`left:${R(-2,94)}%;color:#fff;animation-duration:${R(6,11)}s;animation-delay:${-R(0,11)}s;--r:${R(-180,180)}deg;font-size:calc(var(--u)*${R(4,8).toFixed(1)});opacity:${R(.5,.95)}`;sn.appendChild(s)}
+
+  // clock: messages by hour (both)
+  const hrs=[33,5,0,1,2,3,9,79,358,1148,1523,1447,1236,1311,1018,1055,971,505,189,286,689,808,492,235];
+  const mx=Math.max(...hrs),svg=document.getElementById('clock');let html='<circle r="26" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/>';
+  hrs.forEach((v,h)=>{const len=4+70*v/mx;const ang=h*15;const col=h===10?'#FF7AD9':(h>=22||h<6?'#7CF5FF':'#fff');
+    html+=`<g transform="rotate(${ang})"><rect x="-3.2" y="${-30-len}" width="6.4" height="${len}" rx="3.2" fill="${col}" style="--d:${(.15+h*.03).toFixed(2)}s"/></g>`});
+  [['0',0],['6',90],['12',180],['18',270]].forEach(([t,a])=>{const r=a*Math.PI/180;html+=`<text x="${(Math.sin(r)*16).toFixed(1)}" y="${(-Math.cos(r)*16+3).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Unbounded" font-weight="700" fill="rgba(255,255,255,.6)">${t}</text>`});
+  svg.innerHTML=html;
+
+  // months
+  const mv=[1008,1083,1503,865,1614,1621,957,568,1053,969,1177,985],mn=['Я','Ф','М','А','М','И','И','А','С','О','Н','Д'];
+  const mm=Math.max(...mv),mo=document.getElementById('months');
+  mv.forEach((v,i)=>{const d=document.createElement('div');d.innerHTML=`<i class="${i===5?'hi':''}" style="--h:${(v/mm*100).toFixed(1)}%;--d:${(.3+i*.05).toFixed(2)}s"></i><span>${mn[i]}</span>`;mo.appendChild(d)});
+
+  // keyboard (desktop)
+  addEventListener('keydown',e=>{
+    if(!['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key))return;
+    e.preventDefault();const h=feed.clientHeight;const i=Math.round(feed.scrollTop/h)+(['ArrowUp','PageUp'].includes(e.key)?-1:1);
+    feed.scrollTo({top:Math.max(0,i)*h,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
